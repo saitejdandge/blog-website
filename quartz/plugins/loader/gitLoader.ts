@@ -3,10 +3,14 @@ import path from "path"
 import { execSync } from "child_process"
 import git from "isomorphic-git"
 import http from "isomorphic-git/http/node"
-import { styleText } from "util"
+import * as util from "util"
 import { fileURLToPath } from "node:url"
 import { pathToFileURL } from "url"
 import { PluginSource } from "./types"
+
+// `styleText` was added in Node 20.12. Keep the CLI usable on older Node
+// versions by falling back to plain text when the helper is unavailable.
+const styleText = util.styleText ?? ((_format: string | string[], text: string) => text)
 
 /**
  * Convert an absolute filesystem path to a file:// URL string for use with dynamic import().

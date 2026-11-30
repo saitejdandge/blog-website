@@ -1,4 +1,4 @@
-import { registerLocalComponents } from "./quartz/register-local-components.ts"
+import { registerLocalComponents } from "./quartz/register-local-components"
 import { loadQuartzConfig, loadQuartzLayout } from "./quartz/plugins/loader/config-loader"
 
 registerLocalComponents()

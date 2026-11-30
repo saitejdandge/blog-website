@@ -2,7 +2,8 @@ import fs from "fs"
 import path from "path"
 import os from "os"
 import { exec as execCb, execSync } from "child_process"
-import { styleText, promisify } from "util"
+import * as util from "util"
+import { promisify } from "util"
 import {
   readPluginsJson,
   writePluginsJson,
@@ -22,6 +23,7 @@ import {
 } from "./plugin-data.js"
 import { symlinkOrCopySync } from "./helpers.js"
 
+const styleText = util.styleText ?? ((_format, text) => text)
 const INTERNAL_EXPORTS = new Set(["manifest", "default"])
 
 const execAsync = promisify(execCb)
@@ -278,8 +280,13 @@ async function regeneratePluginIndex() {
 
   // Phase 2: Generate index with registry import, plugin map, and conditional top-level exports
   const lines = []
+  const hasOverridableExports = [...pluginExports.values()].some(
+    ({ overridable }) => overridable.length > 0,
+  )
 
-  lines.push(`import { componentRegistry } from "../../quartz/components/registry"`)
+  if (hasOverridableExports) {
+    lines.push(`import { componentRegistry } from "../../quartz/components/registry"`)
+  }
   lines.push("")
 
   // Type re-exports

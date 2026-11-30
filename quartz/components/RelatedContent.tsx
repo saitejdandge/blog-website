@@ -1,6 +1,6 @@
 import { QuartzComponent, QuartzComponentConstructor } from "./types"
 import { QuartzPluginData } from "../plugins/vfile"
-import { resolveRelative, simplifySlug } from "../util/path"
+import { resolveRelative, simplifySlug, FullSlug } from "../util/path"
 
 type Options = {
   hideWhenEmpty?: boolean
@@ -69,7 +69,7 @@ export const RelatedContent: QuartzComponentConstructor<Options> = (opts = {}) =
             <h3>Tags</h3>
             <ul class="tags">
               {tags.map((tag) => {
-                const linkDest = resolveRelative(fileData.slug!, `tags/${tag}`)
+                const linkDest = resolveRelative(fileData.slug!, `tags/${tag}` as FullSlug)
                 return (
                   <li>
                     <a href={linkDest} class="internal tag-link">
