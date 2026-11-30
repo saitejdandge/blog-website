@@ -73,20 +73,22 @@ class DiagramPanZoom {
     controls.className = "mermaid-controls"
 
     if (this.sourceText) {
-      this.sourceButton = this.createIconButton(
-        MERMAID_CODE_ICON,
-        "Show mermaid source",
-        () => this.toggleSourceView(),
+      this.sourceButton = this.createIconButton(MERMAID_CODE_ICON, "Show mermaid source", () =>
+        this.toggleSourceView(),
       )
       controls.appendChild(this.sourceButton)
       controls.appendChild(this.createDivider())
     }
 
-    controls.appendChild(this.createIconButton(MERMAID_ZOOM_OUT_ICON, "Zoom out", () => this.zoom(-0.1)))
+    controls.appendChild(
+      this.createIconButton(MERMAID_ZOOM_OUT_ICON, "Zoom out", () => this.zoom(-0.1)),
+    )
     controls.appendChild(
       this.createIconButton(MERMAID_RESET_ICON, "Reset view", () => this.resetTransform()),
     )
-    controls.appendChild(this.createIconButton(MERMAID_ZOOM_IN_ICON, "Zoom in", () => this.zoom(0.1)))
+    controls.appendChild(
+      this.createIconButton(MERMAID_ZOOM_IN_ICON, "Zoom in", () => this.zoom(0.1)),
+    )
 
     this.container.appendChild(controls)
   }

@@ -8,7 +8,10 @@
   --tdd-font-mono: "JetBrains Mono", ui-monospace, Menlo, Consolas, monospace;
 }
 
-:root, .theme-light, html[saved-theme="light"], html:not([saved-theme="dark"]) {
+:root,
+.theme-light,
+html[saved-theme="light"],
+html:not([saved-theme="dark"]) {
   /* mild backgrounds only */
   --tdd-page: #ebe8e2;
   --tdd-canvas: #f9f7f3;
@@ -28,7 +31,8 @@
   --tdd-code-text: #f8f4e8;
 }
 
-.theme-dark, html[saved-theme="dark"] {
+.theme-dark,
+html[saved-theme="dark"] {
   /* mild backgrounds only */
   --tdd-page: #1a1816;
   --tdd-canvas: #22201d;
@@ -48,8 +52,12 @@
   --tdd-code-text: #d9d0bd;
 }
 
-:root, .theme-light, html[saved-theme="light"], html:not([saved-theme="dark"]),
-.theme-dark, html[saved-theme="dark"] {
+:root,
+.theme-light,
+html[saved-theme="light"],
+html:not([saved-theme="dark"]),
+.theme-dark,
+html[saved-theme="dark"] {
   --background-primary: var(--tdd-canvas);
   --background-primary-alt: var(--tdd-surface-soft);
   --background-secondary: var(--tdd-surface-soft);
@@ -102,8 +110,16 @@
   background-color: var(--tdd-canvas);
 }
 
-:root, .theme-light, html[saved-theme="light"], html:not([saved-theme="dark"]) { color-scheme: light; }
-.theme-dark, html[saved-theme="dark"] { color-scheme: dark; }
+:root,
+.theme-light,
+html[saved-theme="light"],
+html:not([saved-theme="dark"]) {
+  color-scheme: light;
+}
+.theme-dark,
+html[saved-theme="dark"] {
+  color-scheme: dark;
+}
 
 .workspace-split.mod-root {
   background-color: var(--tdd-page);
@@ -337,9 +353,12 @@
   --callout-color: 138, 31, 17;
 }
 
-.theme-dark, html[saved-theme="dark"] .markdown-preview-view .callout[data-callout="info"],
-.theme-dark, html[saved-theme="dark"] .markdown-preview-view .callout[data-callout="note"],
-.theme-dark, html[saved-theme="dark"] .markdown-preview-view .callout[data-callout="tip"] {
+.theme-dark,
+html[saved-theme="dark"] .markdown-preview-view .callout[data-callout="info"],
+.theme-dark,
+html[saved-theme="dark"] .markdown-preview-view .callout[data-callout="note"],
+.theme-dark,
+html[saved-theme="dark"] .markdown-preview-view .callout[data-callout="tip"] {
   --callout-color: 204, 154, 86;
 }
 
@@ -384,4 +403,3 @@ html[saved-theme="dark"] ::selection {
 .markdown-source-view.mod-cm6.is-readable-line-width .cm-sizer {
   max-width: var(--file-line-width);
 }
-

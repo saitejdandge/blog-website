@@ -6,7 +6,11 @@ export const SidebarFooter: QuartzComponentConstructor = () => {
       <div class={["sidebar-footer", displayClass].filter(Boolean).join(" ")}>
         <p>
           Curated by{" "}
-          <a href="https://www.linkedin.com/in/saitejdandge/" target="_blank" rel="noopener noreferrer">
+          <a
+            href="https://www.linkedin.com/in/saitejdandge/"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
             Saitej Dandge
           </a>
         </p>

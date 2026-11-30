@@ -32,12 +32,14 @@ function markFolderActive(url?: string) {
         ?.classList.remove("active", "is-active")
     })
 
-    explorer.querySelectorAll<HTMLElement>(".folder-container[data-folderpath]").forEach((container) => {
-      const folderPath = container.dataset.folderpath
-      if (!folderPath || !folderMatchesCurrent(folderPath, currentSlug)) return
+    explorer
+      .querySelectorAll<HTMLElement>(".folder-container[data-folderpath]")
+      .forEach((container) => {
+        const folderPath = container.dataset.folderpath
+        if (!folderPath || !folderMatchesCurrent(folderPath, currentSlug)) return
 
-      container.classList.add("active", "is-active")
-    })
+        container.classList.add("active", "is-active")
+      })
   })
 }
 
