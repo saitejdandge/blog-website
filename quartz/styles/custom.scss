@@ -663,6 +663,27 @@ html:not([saved-theme="dark"]) figure[data-rehype-pretty-code-figure] code span 
     height: auto;
     line-height: normal;
 
+    // Mermaid v11 renders some labels as SVG text and others inside
+    // foreignObject nodes. The theme variables style the generated shapes,
+    // but the generated label rules can otherwise fall back to dark text.
+    text,
+    .nodeLabel,
+    .edgeLabel,
+    .label,
+    .labelText,
+    foreignObject,
+    foreignObject div,
+    foreignObject span {
+      color: var(--mermaid-text) !important;
+      fill: var(--mermaid-text) !important;
+    }
+
+    .edgeLabel rect,
+    .labelBox {
+      fill: var(--mermaid-surface) !important;
+      stroke: var(--mermaid-border) !important;
+    }
+
     // Page typography line-height cascades into foreignObject labels and
     // makes actor boxes taller than mermaid measured — text looks "split".
     foreignObject {
