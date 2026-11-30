@@ -676,7 +676,8 @@ html:not([saved-theme="dark"]) figure[data-rehype-pretty-code-figure] code span 
     .labelText,
     foreignObject,
     foreignObject div,
-    foreignObject span {
+    foreignObject span,
+    foreignObject p {
       color: var(--mermaid-text) !important;
       fill: var(--mermaid-text) !important;
     }
@@ -784,6 +785,15 @@ pre:has(> code.mermaid):hover {
 
         foreignObject div {
           line-height: normal !important;
+        }
+
+        text,
+        foreignObject,
+        foreignObject div,
+        foreignObject span,
+        foreignObject p {
+          color: var(--mermaid-text) !important;
+          fill: var(--mermaid-text) !important;
         }
       }
     }
