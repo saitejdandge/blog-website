@@ -1,0 +1,9 @@
+.DS_Store
+.idea/
+node_modules/
+public/
+.quartz/
+
+# Blog content is checked out here from the blog repo at build time
+/content
+quartz.lock.json
